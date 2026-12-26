@@ -7,6 +7,7 @@ using Hangfire;
 using Hangfire.Dashboard;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
@@ -75,6 +76,14 @@ builder.Services.AddApiVersioning(o =>
 builder.Services.AddOpenApi();
 builder.Services.AddHealthChecks();
 
+// Render (and most container hosts) terminate TLS at the proxy and forward X-Forwarded-Proto.
+builder.Services.Configure<ForwardedHeadersOptions>(o =>
+{
+    o.ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto;
+    o.KnownNetworks.Clear();
+    o.KnownProxies.Clear();
+});
+
 builder.Services.AddCors(o => o.AddPolicy("client", p => p
     .WithOrigins(config.GetSection("Cors:Origins").Get<string[]>() ?? ["http://localhost:4200"])
     .AllowAnyHeader().AllowAnyMethod().AllowCredentials()));
@@ -92,6 +101,15 @@ builder.Services.AddRateLimiter(o =>
 
 var app = builder.Build();
 
+// Create the schema (in-memory / demo database) and seed roles, permissions and demo data.
+using (var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+    if (db.Database.IsInMemory() || config.GetValue("Database:AutoMigrate", false))
+        await db.Database.EnsureCreatedAsync();
+    await scope.ServiceProvider.GetRequiredService<DbSeeder>().SeedAsync();
+}
+
 var hangfireEnabled = config.GetValue("Hangfire:Enabled", true);
 if (hangfireEnabled)
 {
@@ -104,6 +122,7 @@ if (hangfireEnabled)
 
 app.UseSerilogRequestLogging();
 app.UseMiddleware<ExceptionHandlingMiddleware>();
+app.UseForwardedHeaders();
 if (!app.Environment.IsDevelopment()) app.UseHsts();
 app.UseHttpsRedirection();
 app.UseCors("client");
@@ -111,16 +130,16 @@ app.UseRateLimiter();
 app.UseAuthentication();
 app.UseAuthorization();
 app.UseMiddleware<IdempotencyMiddleware>();
+app.UseDefaultFiles();
+app.UseStaticFiles();
 
-if (app.Environment.IsDevelopment())
-{
-    app.MapOpenApi().AllowAnonymous();      // /openapi/v1.json
-    app.MapGet("/swagger", () => Results.Content(SwaggerPage.Html, "text/html")).AllowAnonymous().ExcludeFromDescription();
-}
+app.MapOpenApi().AllowAnonymous();      // /openapi/v1.json
+app.MapGet("/swagger", () => Results.Content(SwaggerPage.Html, "text/html")).AllowAnonymous().ExcludeFromDescription();
 
 app.MapControllers();
 app.MapHub<NotificationHub>("/hubs/notifications");
 app.MapHealthChecks("/health").AllowAnonymous();
+app.MapFallbackToFile("index.html").AllowAnonymous();
 
 app.Run();
 

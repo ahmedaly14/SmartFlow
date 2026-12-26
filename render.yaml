@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: smartflow
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: ASPNETCORE_ENVIRONMENT
+        value: Production
+      # Demo deployment only: data lives in memory and resets when the instance restarts.
+      - key: Database__Provider
+        value: InMemory
+      - key: Hangfire__Enabled
+        value: "false"
+      - key: Seed__DemoData
+        value: "true"
+      - key: Jwt__Key
+        generateValue: true
