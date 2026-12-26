@@ -31,12 +31,10 @@ import { I18n, TranslatePipe } from '../core/i18n';
           @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
           <button mat-flat-button type="submit" [disabled]="busy()">{{ 'signIn' | translate }}</button>
         </form>
-        @if (mock) {
-          <div class="demo">
-            <p>{{ 'demoAccounts' | translate }}</p>
-            @for (a of accounts; track a[0]) { <button type="button" (click)="fill(a[0])"><b>{{ a[1] | translate }}</b> {{ a[0] }}</button> }
-          </div>
-        }
+        <div class="demo">
+          <p>{{ 'demoAccounts' | translate }}</p>
+          @for (a of accounts; track a[0]) { <button type="button" (click)="fill(a[0])"><b>{{ a[1] | translate }}</b> {{ a[0] }}</button> }
+        </div>
       </section>
     </main>`,
   styles: [`

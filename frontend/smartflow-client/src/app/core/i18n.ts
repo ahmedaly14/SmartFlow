@@ -12,7 +12,7 @@ const EN: Record<string, string> = {
   loadError: 'Could not load data. Check your connection and try again.',
   saved: 'Saved', deleted: 'Deleted', done: 'Done',
   minValue: 'Must be at least {min}', maxLength: 'At most {max} characters',
-  required: 'This field is required', demoAccounts: 'Demo accounts (mock mode)',
+  required: 'This field is required', demoAccounts: 'Demo accounts - password Pass123!',
   invalidLogin: 'Email or password is incorrect.',
   poNumber: 'PO number', soNumber: 'Order number',
 };
@@ -36,7 +36,7 @@ const AR: Record<string, string> = {
   noData: 'لا توجد بيانات بعد', loadError: 'تعذّر تحميل البيانات. تحقق من الاتصال وحاول مرة أخرى.', signIn: 'تسجيل الدخول', signOut: 'تسجيل الخروج',
   password: 'كلمة المرور', welcome: 'مرحبًا', language: 'English', notifications: 'الإشعارات', markAllRead: 'تعليم الكل كمقروء', noNotifications: 'لا توجد إشعارات',
   deleteMessage: 'هل تريد حذف "{name}"؟ لا يمكن التراجع عن ذلك.', saved: 'تم الحفظ', deleted: 'تم الحذف', done: 'تم',
-  required: 'هذا الحقل مطلوب', minValue: 'الحد الأدنى {min}', maxLength: 'الحد الأقصى {max} حرفًا', demoAccounts: 'حسابات تجريبية (الوضع التجريبي)',
+  required: 'هذا الحقل مطلوب', minValue: 'الحد الأدنى {min}', maxLength: 'الحد الأقصى {max} حرفًا', demoAccounts: 'حسابات تجريبية - كلمة المرور Pass123!',
   invalidLogin: 'البريد الإلكتروني أو كلمة المرور غير صحيحة.', forbidden: 'غير مصرّح', forbiddenText: 'دورك الحالي لا يملك صلاحية الوصول لهذه الصفحة.',
   notFound: 'الصفحة غير موجودة', notFoundText: 'هذه الصفحة غير موجودة.', goHome: 'العودة للرئيسية',
   adjustStock: 'تسوية المخزون', transfer: 'تحويل بين المخازن', newOrder: 'أمر جديد', view: 'عرض', approve: 'اعتماد', reject: 'رفض', submit: 'إرسال للاعتماد',
