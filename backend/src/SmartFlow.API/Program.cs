@@ -126,12 +126,12 @@ app.UseForwardedHeaders();
 if (!app.Environment.IsDevelopment()) app.UseHsts();
 app.UseHttpsRedirection();
 app.UseCors("client");
+app.UseDefaultFiles();
+app.UseStaticFiles();
 app.UseRateLimiter();
 app.UseAuthentication();
 app.UseAuthorization();
 app.UseMiddleware<IdempotencyMiddleware>();
-app.UseDefaultFiles();
-app.UseStaticFiles();
 
 app.MapOpenApi().AllowAnonymous();      // /openapi/v1.json
 app.MapGet("/swagger", () => Results.Content(SwaggerPage.Html, "text/html")).AllowAnonymous().ExcludeFromDescription();
