@@ -57,6 +57,7 @@ const NAV: NavGroup[] = [
         </nav>
       </mat-sidenav>
       <mat-sidenav-content>
+        <div class="wip" role="note">Work in progress - this demo runs on sample data and resets when the instance restarts.</div>
         <header class="top">
           @if (handset()) { <button mat-icon-button (click)="nav.toggle()" aria-label="Menu"><mat-icon>menu</mat-icon></button> }
           <span class="spacer"></span>
@@ -87,6 +88,7 @@ const NAV: NavGroup[] = [
     nav a:hover { background: #17393c; } nav a.active { background: #1a4245; color: #fff; border-inline-start-color: #f2b134; } nav mat-icon { font-size: 20px; inline-size: 20px; block-size: 20px; opacity: .85; }
     .top { display: flex; align-items: center; gap: 4px; block-size: 56px; padding-inline: 16px; background: #fff; border-block-end: 1px solid #dde3e3; position: sticky; inset-block-start: 0; z-index: 2; } .spacer { flex: 1; }
     main { padding: 28px; max-inline-size: 1400px; margin-inline: auto; } .me { max-inline-size: 220px; } .role { padding: 8px 16px; color: #5a6b6b; font-size: 13px; }
+    .wip { padding: 6px 16px; background: #fff4d6; color: #7a5a00; font-size: 13px; border-block-end: 1px solid #f0dfae; }
     .notes-head { display: flex; justify-content: space-between; align-items: center; padding: 4px 16px; min-inline-size: 320px; } .note { block-size: auto; padding-block: 8px; white-space: normal; } .note span { display: flex; flex-direction: column; gap: 2px; } .note small { color: #5a6b6b; } .note em { font-size: 12px; color: #8a9999; font-style: normal; } .note.unread { background: #f4f9f8; } .none { padding: 12px 16px; color: #5a6b6b; margin: 0; }
     @media (max-width: 700px) { main { padding: 16px; } .me { display: none; } }`],
 })

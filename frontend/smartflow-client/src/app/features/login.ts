@@ -17,6 +17,7 @@ import { I18n, TranslatePipe } from '../core/i18n';
       <section class="brand">
         <h1>SmartFlow</h1>
         <p>{{ i18n.lang === 'ar' ? 'من أمر الشراء إلى الفاتورة، كل حركة مخزون في مكانها.' : 'From purchase order to invoice, every stock movement accounted for.' }}</p>
+        <p class="wip">Work in progress - demo build on sample data. Sign in with any demo account below.</p>
       </section>
       <section class="card">
         <button class="lang" type="button" (click)="i18n.toggle()">{{ 'language' | translate }}</button>
@@ -41,6 +42,7 @@ import { I18n, TranslatePipe } from '../core/i18n';
   styles: [`
     main { min-block-size: 100dvh; display: grid; grid-template-columns: 1fr minmax(380px, 460px); background: #10292b; color: #e8f1f0; }
     .brand { padding: 64px; display: flex; flex-direction: column; justify-content: flex-end; } .brand h1 { font-size: clamp(40px, 6vw, 72px); font-weight: 600; letter-spacing: -0.03em; margin: 0 0 16px; } .brand p { font-size: 20px; max-inline-size: 22ch; line-height: 1.35; color: #a9c4c1; margin: 0; }
+    .brand .wip { font-size: 13px; color: #f2b134; max-inline-size: 40ch; margin-block-start: 20px; }
     .card { position: relative; background: #fff; color: #17302f; padding: 56px 40px; display: flex; flex-direction: column; justify-content: center; } h2 { margin: 0 0 20px; font-size: 24px; font-weight: 600; } form { display: flex; flex-direction: column; }
     .lang { position: absolute; inset-block-start: 16px; inset-inline-end: 16px; background: none; border: 0; color: #1c5f5a; font: inherit; cursor: pointer; padding: 8px; } .error { color: #b3261e; margin: 0 0 12px; }
     .demo { margin-block-start: 28px; border-block-start: 1px solid #e3e9e9; padding-block-start: 16px; } .demo p { font-size: 13px; color: #5a6b6b; margin: 0 0 8px; }
