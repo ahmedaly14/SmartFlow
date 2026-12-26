@@ -4,10 +4,10 @@
 #              -e Hangfire__Enabled=false -e Seed__DemoData=true smartflow
 
 # ---- 1. Angular client ----
-FROM node:22-alpine AS client
+FROM node:22-bookworm-slim AS client
 WORKDIR /client
 COPY frontend/smartflow-client/package.json frontend/smartflow-client/package-lock.json ./
-RUN npm ci --no-audit --no-fund
+RUN npm ci --no-audit --no-fund --include=optional
 COPY frontend/smartflow-client/ ./
 RUN npm run build -- --configuration production
 
