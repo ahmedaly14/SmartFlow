@@ -1,0 +1,40 @@
+# ---- .NET ----
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+*.user
+*.suo
+.vs/
+
+# ---- Logs ----
+logs/
+*.log
+
+# ---- Local database files (never commit a database) ----
+*.mdf
+*.ldf
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+
+# ---- Secrets ----
+.env
+.env.*
+appsettings.*.local.json
+secrets.json
+*.pfx
+*.snk
+
+# ---- Node / Angular ----
+node_modules/
+dist/
+.angular/
+coverage/
+
+# ---- OS / editors ----
+.DS_Store
+Thumbs.db
+.idea/
+*.swp

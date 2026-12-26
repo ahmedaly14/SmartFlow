@@ -1,0 +1,34 @@
+@use '@angular/material' as mat;
+
+html {
+  color-scheme: light;
+  @include mat.theme((
+    color: (primary: mat.$cyan-palette, tertiary: mat.$orange-palette, theme-type: light),
+    typography: (plain-family: "'IBM Plex Sans', 'IBM Plex Sans Arabic', sans-serif", brand-family: "'IBM Plex Sans', 'IBM Plex Sans Arabic', sans-serif", bold-weight: 600, medium-weight: 500, regular-weight: 400),
+    density: -1,
+  ));
+  --mat-sys-primary: #1c5f5a;
+  --mat-sys-on-primary: #ffffff;
+  --mat-sys-surface: #ffffff;
+}
+html, body { margin: 0; min-block-size: 100%; }
+body { font-family: 'IBM Plex Sans', 'IBM Plex Sans Arabic', sans-serif; color: #17302f; background: #f2f4f4; -webkit-font-smoothing: antialiased; }
+:focus-visible { outline: 2px solid #1c5f5a; outline-offset: 2px; }
+
+.page-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-block-end: 20px; }
+.page-head h1 { margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -0.01em; }
+.tools { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.tools .search { inline-size: 260px; } .tools .filter { inline-size: 190px; }
+.panel { background: #fff; border: 1px solid #dde3e3; border-radius: 8px; overflow: hidden; }
+.scroll { overflow-x: auto; }
+.state { padding: 40px 20px; text-align: center; color: #5a6b6b; }
+td.num, th.num { text-align: end; font-variant-numeric: tabular-nums; }
+td.actions { text-align: end; white-space: nowrap; }
+.flag { color: #2f8f83; } .flag.off { color: #9aa8a8; }
+.danger-text { color: #b3261e !important; }
+table.mat-mdc-table { inline-size: 100%; }
+
+.status { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 500; background: #e8eeee; color: #35504f; white-space: nowrap; }
+.status[data-s='Approved'], .status[data-s='Confirmed'], .status[data-s='Received'], .status[data-s='Completed'], .status[data-s='Paid'] { background: #d9f0e6; color: #14583e; }
+.status[data-s='PendingApproval'], .status[data-s='PartiallyPaid'], .status[data-s='Open'] { background: #fbebc6; color: #7a4d00; }
+.status[data-s='Rejected'], .status[data-s='Cancelled'] { background: #f6d9d6; color: #8c1d18; }

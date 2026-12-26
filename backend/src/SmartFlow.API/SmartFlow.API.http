@@ -1,0 +1,20 @@
+@host = https://localhost:7080
+@token = paste-accessToken-here
+
+### Login (demo accounts: admin@, manager@, sales@, inventory@, accountant@smartflow.com — password Pass123!)
+POST {{host}}/api/v1/auth/login
+Content-Type: application/json
+
+{ "email": "admin@smartflow.com", "password": "Pass123!" }
+
+### Products (page 1)
+GET {{host}}/api/v1/products?pageNumber=1&pageSize=10&sortBy=name
+Authorization: Bearer {{token}}
+
+### Low stock
+GET {{host}}/api/v1/inventory/stock?lowOnly=true
+Authorization: Bearer {{token}}
+
+### Dashboard
+GET {{host}}/api/v1/dashboard
+Authorization: Bearer {{token}}
